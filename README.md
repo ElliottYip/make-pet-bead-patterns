@@ -1,64 +1,119 @@
-# Make Pet Bead Patterns
+# 宠物拼豆图纸
 
-一个用于 Codex 的开源 Skill：把宠物照片转换成可实际制作的拼豆图纸，并在生成前先询问所需拼板尺寸。
+把宠物照片变成可以照着拼的图纸：确定尺寸、整理照片，再生成数字编号、MARD 色号、成品预览和用量表。
 
-## 功能
+这是一个面向 Codex 的开源 Skill，附带可独立运行的 Python 转换脚本。适合制作宠物肖像、挂件和小幅装饰，也方便比较不同尺寸下的细节与用料。
 
-- 接受 HEIC、JPG、JPEG、PNG 宠物照片
-- 首先询问尺寸，支持一次选择多个尺寸，例如 15×15、20×20、25×25、30×30
-- 输出严格对应目标拼板尺寸的网格
-- 提供格内数字编号版、MARD 色号版、成品预览图和用量 CSV
-- 默认使用纯白背景；狗狗身体以外的白色区域留空，白色毛发仍保留为白色拼豆
-- 内置 MARD 5 mm 色卡映射和颜色用量统计
+**中文** · [English](README.en.md)
 
-## 安装
+## 从照片到图纸
 
-使用 Codex 的 skill-installer 从以下目录安装：
+1. **选择尺寸** — 按指定行列生成网格，可为同一张照片制作多个尺寸版本。
+2. **整理照片** — 在 Codex 中选择清晰的参考图，调整构图，并将主体放在纯白背景上。
+3. **生成图纸** — 脚本完成网格化、颜色简化、MARD 色卡匹配和用量统计。
+4. **检查细节** — 对照预览检查眼睛、耳朵、毛色特征和轮廓，再开始制作。
 
-    https://github.com/ElliottYip/make-pet-bead-patterns/tree/main/skills/make-pet-bead-patterns
+默认使用 MARD 5 mm 色卡。与画布边缘相连的近白色区域会被识别为空白格；主体内部的白色通常会保留。浅色毛发与背景相连时仍可能被误判，需要检查输出。
 
-也可以手动复制：
+## 在 Codex 中使用
 
-    cp -R skills/make-pet-bead-patterns ~/.codex/skills/
+将以下地址交给 Codex 的 `skill-installer` 安装：
 
-安装后在 Codex 中使用：
+```text
+https://github.com/ElliottYip/make-pet-bead-patterns/tree/main/skills/make-pet-bead-patterns
+```
 
-    $make-pet-bead-patterns
+也可以克隆仓库后，手动复制 Skill 目录：
 
-Skill 会先询问所需尺寸，再根据照片生成图纸。
+```bash
+git clone https://github.com/ElliottYip/make-pet-bead-patterns.git
+cd make-pet-bead-patterns
+mkdir -p ~/.codex/skills
+cp -R skills/make-pet-bead-patterns ~/.codex/skills/
+```
 
-## 命令行使用
+安装后，附上宠物照片并输入：
 
-要求 Python 3.9+ 与 Pillow。处理 HEIC 时建议安装 libheif 提供的 heif-convert。
+```text
+使用 $make-pet-bead-patterns，把这张宠物照片做成 20×20 和 30×30 两个版本。
+保留耳朵和脸部特征，输出数字编号图纸、MARD 色号图纸、预览和用量表。
+```
 
-    python3 skills/make-pet-bead-patterns/scripts/make_bead_pattern.py \
-      --source pet.png \
-      --output-dir output \
-      --name my-pet \
-      --size 15x15 \
-      --size 20x20 \
-      --size 25x25 \
-      --size 30x30
+没有指定尺寸时，Skill 会先询问。照片支持 JPG、PNG 等格式；HEIC 需先转换。复杂背景的整理会使用 Codex 中可用的图像编辑能力，转换脚本本身不负责智能抠图。
 
-输入图像最好已经完成主体抠图并带透明背景；在 Codex 工作流中，Skill 会先完成照片选择、主体隔离和构图，再调用脚本生成图纸。
+## 每个尺寸会得到什么
 
-## 输出内容
+| 文件 | 用途 |
+| --- | --- |
+| `名称_数字编号图纸.png` | 按格内编号与图例放置拼豆 |
+| `名称_MARD色号图纸.png` | 直接查看每格对应的 MARD 色号 |
+| `名称_成品预览.png` | 检查整体轮廓、配色和细节 |
+| `名称_MARD用量表.csv` | 查看各色豆子数量及总用量 |
 
-每个尺寸会生成：
+图纸编号用于对应图例，MARD 色号用于对应色卡。CSV 列出色号、颜色名、RGB 和数量。
 
-- 数字编号图纸 PNG
-- MARD 色号图纸 PNG
-- 拼豆成品预览 PNG
-- 颜色编号、MARD 色号及数量 CSV
+## 独立运行脚本
 
-## 隐私
+需要 Python 3.9+ 和 Pillow。以下命令均在仓库根目录执行：
 
-本仓库不包含任何用户宠物照片或由照片生成的图纸样本。
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install Pillow
 
-## License
+python skills/make-pet-bead-patterns/scripts/make_bead_pattern.py \
+  --source pet-white-background.png \
+  --output-dir output/20x20 \
+  --name my-pet-20x20 \
+  --size 20x20
+```
 
-项目代码与 Skill 采用 MIT License。内置 MARD 色卡数据来源及其许可证见 references/third-party.md 和 references/beadcolors-LICENSE.txt。
+请先准备**纯白背景、主体清晰**的 PNG 或 JPG。透明图片应先合成到白底；脚本不会自动进行透明背景合成。HEIC 可通过 `libheif` 提供的 `heif-convert` 转成 PNG 后使用。
 
----
+### 生成多个尺寸
 
-An open-source Codex skill that converts pet photos into practical, numbered fuse-bead patterns. It asks for the target board size first, supports multiple exact grid sizes, and exports numbered charts, MARD color-code charts, previews, and bead-count CSV files.
+脚本每次处理一个尺寸。分别指定输出目录和名称，可以保留所有版本：
+
+```bash
+for size in 15x15 20x20 25x25 30x30; do
+  python skills/make-pet-bead-patterns/scripts/make_bead_pattern.py \
+    --source pet-white-background.png \
+    --output-dir "output/$size" \
+    --name "my-pet-$size" \
+    --size "$size"
+done
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `--source` | 已整理为纯白背景的输入图片 |
+| `--output-dir` | 输出文件夹 |
+| `--name` | 输出文件名前缀 |
+| `--size 20x20` | 固定为 20 列 × 20 行；也接受 `×` 或 `*`，使用 `*` 时请加引号 |
+| `--size 56` | 固定为 56 列，按原图比例计算行数 |
+| `--colors 7` | 限制颜色简化阶段的最大颜色数；最终色号数可能更少 |
+| `--palette path.csv` | 指定其他兼容格式的色卡文件 |
+
+指定行列时，每一维支持 5–200 格；只指定列数时，支持 5–200 列。固定宽高比可能裁去部分原图，建议预先调整构图。更详细的尺寸和配色建议见[尺寸指南](skills/make-pet-bead-patterns/references/size-guide.md)。
+
+## 文件导航
+
+```text
+skills/make-pet-bead-patterns/
+├── SKILL.md                    # Codex 工作流程与检查标准
+├── agents/openai.yaml          # Skill 名称与默认提示词
+├── scripts/make_bead_pattern.py # 图纸转换与导出
+├── assets/mard.csv             # MARD 色卡
+└── references/                 # 尺寸建议与第三方许可
+```
+
+## 使用说明
+
+- 小尺寸更适合保留轮廓和主要特征；复杂毛色需要更大的网格。
+- 色卡匹配依据 RGB 数据，实际豆子与屏幕显示可能存在差异，购买前请核对色号及系列。
+- 脚本在本地处理图片；Codex 中的图像编辑是否调用在线服务，取决于所用工具。
+- 仓库未附带用户宠物照片或私人图纸。脚本内置的字体路径以 macOS 为主，其他系统可能需要调整字体配置才能正常显示中文。
+
+## 开源许可
+
+代码与 Skill 使用 [MIT License](LICENSE)。MARD 色卡来自 `maxcleme/beadcolors`；来源说明见[第三方数据](skills/make-pet-bead-patterns/references/third-party.md)，分发时请保留[原始许可证](skills/make-pet-bead-patterns/references/beadcolors-LICENSE.txt)。
