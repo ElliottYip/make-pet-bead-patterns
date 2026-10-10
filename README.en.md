@@ -1,19 +1,21 @@
-# Pet Bead Patterns
+# Bead Pattern Maker
 
-Turn a pet photo into a pattern you can build: choose a grid size, prepare the image, and export numbered charts, MARD color codes, a bead-style preview and a materials list.
+Turn photos, illustrations and graphic designs into patterns you can build: choose a grid size, prepare the image, and export numbered charts, MARD color codes, a bead-style preview and a materials list.
 
-An open-source Codex skill with a standalone Python converter, designed for pet portraits, ornaments and small decorative pieces. Create several sizes to compare detail and bead counts before choosing a design.
+An open-source Codex skill with a standalone Python converter, for portraits, pets, characters, flowers, objects and simple motifs. Use it to make ornaments and small decorative pieces. Create several sizes to compare detail and bead counts before choosing a design.
 
 [中文](README.md) · **English**
 
+The repository and installation command retain the name `make-pet-bead-patterns`; the skill is not limited to pets.
+
 ## How it works
 
-1. **Choose a size.** Set an exact grid, or create several versions from the same photo.
-2. **Prepare the image.** Use Codex to select a clear reference, refine the composition and isolate the pet on a flat white background.
+1. **Choose a size.** Set an exact grid, or create several versions from the same image.
+2. **Prepare the image.** Use Codex to select a clear reference, refine the composition and isolate the subject on a flat white background.
 3. **Generate the pattern.** The script samples the image onto a grid, simplifies colors, matches them to the MARD palette and counts the beads.
-4. **Review the result.** Check the eyes, ears, markings and silhouette before building.
+4. **Review the result.** Check the silhouette, key colors and defining details before building.
 
-The default palette is MARD 5 mm. Near-white regions connected to the canvas edge become empty cells; enclosed white details are generally retained. White fur that connects to the background can also be removed, so review the preview carefully.
+The default palette is MARD 5 mm. Near-white regions connected to the canvas edge become empty cells; enclosed white details are generally retained. White parts of the subject that connect to the background can also be removed, so review the preview carefully.
 
 ## Use with Codex
 
@@ -32,11 +34,11 @@ mkdir -p ~/.codex/skills
 cp -R skills/make-pet-bead-patterns ~/.codex/skills/
 ```
 
-Attach a pet photo and try:
+Attach a reference image and try:
 
 ```text
-Use $make-pet-bead-patterns to create 20×20 and 30×30 versions of this pet photo.
-Preserve the ears and facial features. Include numbered charts, MARD color-code
+Use $make-pet-bead-patterns to create 20×20 and 30×30 versions of this image.
+Preserve the silhouette, key colors and defining details. Include numbered charts, MARD color-code
 charts, previews and bead-count tables.
 ```
 
@@ -65,9 +67,9 @@ source .venv/bin/activate
 python -m pip install Pillow
 
 python skills/make-pet-bead-patterns/scripts/make_bead_pattern.py \
-  --source pet-white-background.png \
+  --source subject-white-background.png \
   --output-dir output/20x20 \
-  --name my-pet-20x20 \
+  --name my-design-20x20 \
   --size 20x20
 ```
 
@@ -80,9 +82,9 @@ The converter handles one size per run. Use a separate name and output directory
 ```bash
 for size in 15x15 20x20 25x25 30x30; do
   python skills/make-pet-bead-patterns/scripts/make_bead_pattern.py \
-    --source pet-white-background.png \
+    --source subject-white-background.png \
     --output-dir "output/$size" \
-    --name "my-pet-$size" \
+    --name "my-design-$size" \
     --size "$size"
 done
 ```
@@ -112,10 +114,10 @@ skills/make-pet-bead-patterns/
 
 ## Practical notes
 
-- Small grids favor silhouettes and distinctive features. Larger grids retain more detail in complex coats.
+- Small grids favor silhouettes and distinctive features. Larger grids retain more detail in textures, small lettering and facial features.
 - Color matching uses RGB data. Screen colors and physical beads may differ; check the color codes and bead series before ordering.
 - The converter processes images locally. Image preparation in Codex may use online services, depending on the tools selected.
-- This repository contains no private pet photos or customer patterns. Bundled font paths primarily target macOS; other systems may need font adjustments to render Chinese labels correctly.
+- This repository contains no private photos or customer patterns. Bundled font paths primarily target macOS; other systems may need font adjustments to render Chinese labels correctly.
 
 ## License
 

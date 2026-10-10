@@ -26,8 +26,8 @@ def parse_size(value: str) -> tuple[int, int | None]:
     return width, None
 
 
-parser = argparse.ArgumentParser(description="将纯白背景的宠物图像转换为带数字编号和 MARD 色号的拼豆图纸。")
-parser.add_argument("--source", type=Path, required=True, help="纯白背景的 PNG/JPG 宠物图像")
+parser = argparse.ArgumentParser(description="将纯白背景的图像转换为带数字编号和 MARD 色号的拼豆图纸。")
+parser.add_argument("--source", type=Path, required=True, help="纯白背景的 PNG/JPG 图像")
 parser.add_argument("--output-dir", type=Path, required=True, help="输出目录")
 parser.add_argument("--name", required=True, help="图纸名称")
 parser.add_argument("--size", type=parse_size, required=True, help="尺寸，如 15x15、30×30 或 56")
@@ -124,7 +124,7 @@ def main() -> None:
         grid_h = round(GRID_W * ratio)
     small = src.resize((GRID_W, grid_h), Image.Resampling.BOX)
 
-    # Remove only white pixels connected to the canvas edge. This preserves white fur,
+    # Remove only white pixels connected to the canvas edge. This preserves enclosed white details,
     # eye highlights and clothing details inside the subject.
     pixels = list(small.getdata())
     background = [False] * (GRID_W * grid_h)
@@ -155,7 +155,7 @@ def main() -> None:
             queue.append((x, y + 1))
     active = [not is_bg for is_bg in background]
 
-    # Quantize only the dog colors. A neutral filler avoids wasting a palette slot on white.
+    # Quantize only the subject colors. A neutral filler avoids wasting a palette slot on white.
     dog_pixels = [px for px, on in zip(small.getdata(), active) if on]
     strip = Image.new("RGB", (len(dog_pixels), 1))
     strip.putdata(dog_pixels)

@@ -1,19 +1,21 @@
-# 宠物拼豆图纸
+# 拼豆图纸生成器
 
-把宠物照片变成可以照着拼的图纸：确定尺寸、整理照片，再生成数字编号、MARD 色号、成品预览和用量表。
+把照片、插画和图案变成可以照着拼的图纸：确定尺寸、整理照片，再生成数字编号、MARD 色号、成品预览和用量表。
 
-这是一个面向 Codex 的开源 Skill，附带可独立运行的 Python 转换脚本。适合制作宠物肖像、挂件和小幅装饰，也方便比较不同尺寸下的细节与用料。
+这是一个面向 Codex 的开源 Skill，附带可独立运行的 Python 转换脚本。可用于人物、宠物、卡通角色、花卉、物品和简洁图案，制作肖像、挂件或小幅装饰，也方便比较不同尺寸下的细节与用料。
 
 **中文** · [English](README.en.md)
 
-## 从照片到图纸
+仓库和安装命令沿用 `make-pet-bead-patterns` 这一名称，使用范围不限于宠物。
 
-1. **选择尺寸** — 按指定行列生成网格，可为同一张照片制作多个尺寸版本。
-2. **整理照片** — 在 Codex 中选择清晰的参考图，调整构图，并将主体放在纯白背景上。
+## 从图片到图纸
+
+1. **选择尺寸** — 按指定行列生成网格，可为同一张图片制作多个尺寸版本。
+2. **整理图片** — 在 Codex 中选择清晰的参考图，调整构图，并将主体放在纯白背景上。
 3. **生成图纸** — 脚本完成网格化、颜色简化、MARD 色卡匹配和用量统计。
-4. **检查细节** — 对照预览检查眼睛、耳朵、毛色特征和轮廓，再开始制作。
+4. **检查细节** — 对照预览检查主体轮廓、主要配色和关键细节，再开始制作。
 
-默认使用 MARD 5 mm 色卡。与画布边缘相连的近白色区域会被识别为空白格；主体内部的白色通常会保留。浅色毛发与背景相连时仍可能被误判，需要检查输出。
+默认使用 MARD 5 mm 色卡。与画布边缘相连的近白色区域会被识别为空白格；主体内部的白色通常会保留。浅色主体或细节与背景相连时仍可能被误判，需要检查输出。
 
 ## 在 Codex 中使用
 
@@ -32,14 +34,14 @@ mkdir -p ~/.codex/skills
 cp -R skills/make-pet-bead-patterns ~/.codex/skills/
 ```
 
-安装后，附上宠物照片并输入：
+安装后，附上参考图片并输入：
 
 ```text
-使用 $make-pet-bead-patterns，把这张宠物照片做成 20×20 和 30×30 两个版本。
-保留耳朵和脸部特征，输出数字编号图纸、MARD 色号图纸、预览和用量表。
+使用 $make-pet-bead-patterns，把这张图片做成 20×20 和 30×30 两个版本。
+保留主体轮廓、主要配色和关键细节，输出数字编号图纸、MARD 色号图纸、预览和用量表。
 ```
 
-没有指定尺寸时，Skill 会先询问。照片支持 JPG、PNG 等格式；HEIC 需先转换。复杂背景的整理会使用 Codex 中可用的图像编辑能力，转换脚本本身不负责智能抠图。
+没有指定尺寸时，Skill 会先询问。输入支持 JPG、PNG 等格式；HEIC 需先转换。复杂背景的整理会使用 Codex 中可用的图像编辑能力，转换脚本本身不负责智能抠图。
 
 ## 每个尺寸会得到什么
 
@@ -62,9 +64,9 @@ source .venv/bin/activate
 python -m pip install Pillow
 
 python skills/make-pet-bead-patterns/scripts/make_bead_pattern.py \
-  --source pet-white-background.png \
+  --source subject-white-background.png \
   --output-dir output/20x20 \
-  --name my-pet-20x20 \
+  --name my-design-20x20 \
   --size 20x20
 ```
 
@@ -77,9 +79,9 @@ python skills/make-pet-bead-patterns/scripts/make_bead_pattern.py \
 ```bash
 for size in 15x15 20x20 25x25 30x30; do
   python skills/make-pet-bead-patterns/scripts/make_bead_pattern.py \
-    --source pet-white-background.png \
+    --source subject-white-background.png \
     --output-dir "output/$size" \
-    --name "my-pet-$size" \
+    --name "my-design-$size" \
     --size "$size"
 done
 ```
@@ -109,10 +111,10 @@ skills/make-pet-bead-patterns/
 
 ## 使用说明
 
-- 小尺寸更适合保留轮廓和主要特征；复杂毛色需要更大的网格。
+- 小尺寸更适合保留轮廓和主要特征；细小文字、复杂纹理或面部细节需要更大的网格。
 - 色卡匹配依据 RGB 数据，实际豆子与屏幕显示可能存在差异，购买前请核对色号及系列。
 - 脚本在本地处理图片；Codex 中的图像编辑是否调用在线服务，取决于所用工具。
-- 仓库未附带用户宠物照片或私人图纸。脚本内置的字体路径以 macOS 为主，其他系统可能需要调整字体配置才能正常显示中文。
+- 仓库未附带用户照片或私人图纸。脚本内置的字体路径以 macOS 为主，其他系统可能需要调整字体配置才能正常显示中文。
 
 ## 开源许可
 
