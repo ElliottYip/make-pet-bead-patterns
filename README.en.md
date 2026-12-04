@@ -1,5 +1,7 @@
 # Bead Pattern Maker
 
+**Workflow snapshot** 2026-12-03 America/Los_Angeles (`d6085bf`). **Engineering check** 2026-12-03 (Los Angeles), covering local PNG and CSV export and grid-size validation. Run `make verify` at the repository root. The converter uses local Python and Pillow. Optional image preparation uses the host model, whose live-test date is unrecorded.
+
 Turn photos, illustrations and graphic designs into patterns you can build: choose a grid size, prepare the image, and export numbered charts, MARD color codes, a bead-style preview and a materials list.
 
 An open-source Codex skill with a standalone Python converter, for portraits, pets, characters, flowers, objects and simple motifs. Use it to make ornaments and small decorative pieces. Create several sizes to compare detail and bead counts before choosing a design.

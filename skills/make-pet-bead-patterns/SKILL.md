@@ -5,6 +5,8 @@ description: Convert photos, illustrations, characters, objects, flowers, pets, 
 
 # Bead Pattern Maker
 
+**Workflow snapshot** 2026-12-03 America/Los_Angeles (`d6085bf`). The converter uses local Python and Pillow. Optional image preparation uses the host model, whose live-test date is unrecorded.
+
 Create buildable bead patterns that preserve the defining features of the reference image. Pets are one supported subject, not a restriction. Keep the existing `make-pet-bead-patterns` identifier for installation compatibility.
 
 ## Required size gate
