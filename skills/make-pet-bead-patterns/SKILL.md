@@ -52,7 +52,7 @@ Read references/size-guide.md when recommending dimensions or color limits.
 
 ## Run the converter
 
-The bundled script requires Pillow and a clean white-background source:
+The bundled script requires Pillow (`python -m pip install -r requirements.txt` from this skill directory) and a clean white-background source:
 
     python scripts/make_bead_pattern.py \
       --source /absolute/path/subject-white-background.png \
