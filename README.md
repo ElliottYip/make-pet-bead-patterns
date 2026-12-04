@@ -61,7 +61,7 @@ cp -R skills/make-pet-bead-patterns ~/.codex/skills/
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install Pillow
+python -m pip install -r skills/make-pet-bead-patterns/requirements.txt
 
 python skills/make-pet-bead-patterns/scripts/make_bead_pattern.py \
   --source subject-white-background.png \
@@ -98,15 +98,17 @@ done
 
 指定行列时，每一维支持 5–200 格；只指定列数时，支持 5–200 列。固定宽高比可能裁去部分原图，建议预先调整构图。更详细的尺寸和配色建议见[尺寸指南](skills/make-pet-bead-patterns/references/size-guide.md)。
 
-## 文件导航
+## 开发与验证
 
-```text
-skills/make-pet-bead-patterns/
-├── SKILL.md                    # Codex 工作流程与检查标准
-├── agents/openai.yaml          # Skill 名称与默认提示词
-├── scripts/make_bead_pattern.py # 图纸转换与导出
-├── assets/mard.csv             # MARD 色卡
-└── references/                 # 尺寸建议与第三方许可
+- [`make_bead_pattern.py`](skills/make-pet-bead-patterns/scripts/make_bead_pattern.py) 读取命令行参数、载入输入并调用转换和导出。
+- [`bead_pattern.py`](skills/make-pet-bead-patterns/scripts/bead_pattern.py) 根据图片与色卡生成网格，负责背景识别与颜色匹配。
+- [`bead_pattern_export.py`](skills/make-pet-bead-patterns/scripts/bead_pattern_export.py) 把网格写成两种图纸、预览和 CSV。
+- [`tests/`](tests/) 从实际 CLI 验证产物与输入边界。测试自行生成图片，无需模型或服务账号。
+
+在仓库根目录运行本地检查。GitHub Actions 会在 PR 和 `main` 上运行同一命令。
+
+```bash
+python -m unittest discover -s tests -v
 ```
 
 ## 使用说明

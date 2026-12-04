@@ -64,7 +64,7 @@ Requires Python 3.9+ and Pillow. Run these commands from the repository root:
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install Pillow
+python -m pip install -r skills/make-pet-bead-patterns/requirements.txt
 
 python skills/make-pet-bead-patterns/scripts/make_bead_pattern.py \
   --source subject-white-background.png \
@@ -101,15 +101,17 @@ done
 
 Explicit dimensions support 5–200 cells per axis; a single width supports 5–200 columns. Fixed aspect ratios may crop the source image, so prepare the composition accordingly. See the [size and color guide](skills/make-pet-bead-patterns/references/size-guide.md) for recommendations.
 
-## Repository guide
+## Development and verification
 
-```text
-skills/make-pet-bead-patterns/
-├── SKILL.md                    # Codex workflow and review criteria
-├── agents/openai.yaml          # Skill display name and default prompt
-├── scripts/make_bead_pattern.py # Pattern conversion and export
-├── assets/mard.csv             # MARD palette
-└── references/                 # Size guidance and third-party license
+- [`make_bead_pattern.py`](skills/make-pet-bead-patterns/scripts/make_bead_pattern.py) parses arguments, loads inputs and calls the conversion and export modules.
+- [`bead_pattern.py`](skills/make-pet-bead-patterns/scripts/bead_pattern.py) detects backgrounds and matches colors to produce a grid.
+- [`bead_pattern_export.py`](skills/make-pet-bead-patterns/scripts/bead_pattern_export.py) renders the grid and writes the charts, preview and CSV.
+- [`tests/`](tests/) exercises the real CLI with generated images. The tests require no model or service account.
+
+Run this command from the repository root. GitHub Actions runs the same command on pull requests and `main`.
+
+```bash
+python -m unittest discover -s tests -v
 ```
 
 ## Practical notes
